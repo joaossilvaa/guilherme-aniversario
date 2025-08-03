@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parabéns Guilherme!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f5dc; /* bege */
+      color: #333; /* texto mais escuro para contraste */
+      text-align: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-top: 30px;
+      color: #00cec9;
+      text-shadow: 2px 2px 5px #00cec9;
+    }
+
+    p {
+      font-size: 1.5em;
+      margin: 20px 0;
+    }
+
+    .gif, .foto {
+      max-width: 100%;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .foto-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .foto-container img {
+      width: 300px;
+      height: auto;
+    }
+
+    .botao {
+      background-color: #6c5ce7;
+      color: white;
+      font-size: 1.2em;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 20px auto;
+      transition: background 0.3s, transform 0.2s;
+      box-shadow: 0 0 10px #6c5ce7;
+    }
+
+    .botao:hover {
+      background-color: #341f97;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #341f97;
+    }
+
+    .mensagem, .gif-box, .foto-box, #etapa5, .mensagem-vale {
+      display: none;
+    }
+
+    .mensagem-vale {
+      font-size: 2em;
+      font-weight: bold;
+      color: #d63031;
+      margin-top: 40px;
+      animation: explodir 0.5s ease-in-out forwards;
+      text-shadow: 2px 2px 10px #d63031;
+    }
+
+    @keyframes explodir {
+      0% { transform: scale(1); opacity: 0; }
+      50% { transform: scale(1.8); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    footer {
+      margin-top: 50px;
+      font-size: 0.9em;
+      color: #636e72;
+    }
+  </style>
+</head>
+<body>
+  <h1>Parabéns, Guilherme! 🎉</h1>
+
+  <!-- Áudios -->
+  <audio id="audioMoto" src="audio/moto.mp3"></audio>
+  <audio id="audioExplosao" src="audio/bomba.mp3"></audio>
+
+  <div id="etapa1" class="mensagem">
+    <p>Hoje é o seu dia, Guilherme! E claro que a gente não deixaria passar em branco esse momento especial...</p>
+   <button class="botao" onclick="proximaEtapa(2)">Avançar ➡️</button>
+  </div>
+
+  <div id="etapa2" class="foto-box">
+    <p>Mas antes... sorria! 📸
+E aperte no botão verde 😉</p>
+    <div style="width: 100%; margin-top: 30px;">
+      <div style="position: relative; padding-bottom: 100%; height: 0;">
+        <iframe title="Câmara Instantânea" frameborder="0" width="800" height="800" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://view.genially.com/688f7b3ef808c23fac831a22" type="text/html" allowscriptaccess="always" allowfullscreen="true" scrolling="yes" allownetworking="all"></iframe>
+      </div>
+    </div>
+    <!-- Botão MOVIDO para fora do iframe-container -->
+    <button class="botao" onclick="proximaEtapa(3)">Avançar ➡️</button>
+  </div>
+
+  <div id="etapa3" class="gif-box">
+    <video class="gif" autoplay loop muted playsinline>
+      <source src="videos/pilotando.mp4" type="video/mp4">
+      Seu navegador não suporta vídeos HTML5.
+    </video>
+    <p>...E por falar em potência... ninguém segura o Guilherme quando ele tá no comando!</p>
+    <button class="botao" onclick="proximaEtapa(4, 'explosao')">Avançar ➡️</button>
+  </div>
+
+    <div id="etapa4" class="gif-box">
+    <video class="gif" autoplay loop muted playsinline>
+      <source src="videos/explodindo.mp4" type="video/mp4">
+      Seu navegador não suporta vídeos HTML5.
+    </video>
+    <p>Mas nem sempre a vida acelera sem curvas... O susto foi grande, mas a sua força é maior ainda. E é por isso que você continua sendo inspiração!</p>
+    <button class="botao" onclick="proximaEtapa(5, 'moto')">Avançar ➡️</button>
+  </div>
+
+  <div id="etapa5">
+     <p>e pensando nisso não podiamos pensar em um presente melhor!</p>
+    <button class="botao" onclick="mostrarVale()">Resgatar Presente 🎁</button>
+    <div class="mensagem-vale" id="mensagemVale">
+      💥💥 BOOM! 💥💥<br><br>
+      🎉🎉 VOCÊ ACABA DE GANHAR UM <span style="color: #00cec9;">VALE PIX DE R$300,00</span> 🎉🎉<br>
+    </div>
+  <div style="margin-top: 40px;">
+    <button class="botao" onclick="mostrarBencao()">Clique aqui para ser abençoado 🙏</button>
+    
+    <div id="blocoBencao" style="display: none; margin-top: 20px;">
+      <p style="font-size: 1.4em;">
+        🙏 Que <strong>Jesus continue te abençoando hoje e sempre!</strong><br>
+      </p>
+      <img src="fotos/jesus.jpeg" alt="Guilherme vestido de Jesus" style="max-width: 300px; border-radius: 12px; box-shadow: 0 0 15px rgba(0,0,0,0.2); margin-top: 20px;">
+    </div>
+  </div>
+</div>
+
+  <footer>
+    Feito com carinho pelos seus colegas de trabalho 💙
+  </footer>
+
+<script>
+  function proximaEtapa(num) {
+    const totalEtapas = 5;
+
+    // Esconde todas as etapas
+    for (let i = 1; i <= totalEtapas; i++) {
+      const el = document.getElementById(`etapa${i}`);
+      if (el) el.style.display = 'none';
+    }
+
+    // Mostra a etapa atual
+    const etapaAtual = document.getElementById(`etapa${num}`);
+    if (etapaAtual) etapaAtual.style.display = 'block';
+
+    // Controle de som da moto
+    const audioMoto = document.getElementById('audioMoto');
+
+    if (num === 3) {
+      audioMoto.currentTime = 0;
+      audioMoto.play();
+    } else if (num === 4) {
+      audioMoto.pause();
+      audioMoto.currentTime = 0;
+    }
+  }
+
+  function mostrarVale() {
+    document.getElementById('mensagemVale').style.display = 'block';
+    document.getElementById('audioExplosao').play();
+  }
+
+  window.onload = function () {
+    proximaEtapa(1);
+  }
+</script>
+
+<script>
+  function mostrarBencao() {
+    const bloco = document.getElementById('blocoBencao');
+    bloco.style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
